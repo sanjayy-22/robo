@@ -287,27 +287,19 @@ async function captureAndPredict() {
         const ctx = canvas.getContext("2d");
         ctx.drawImage(largestVideo, 0, 0, canvas.width, canvas.height);
 
-        // Get Base64
+        // Get Base64 data URL
         const dataUrl = canvas.toDataURL("image/jpeg", 0.7);
-        const base64Image = dataUrl.split(",")[1];
 
-        // Send to local server
-        // Send to Roboflow Hosted Inference API
-        const modelEndpoint = "asl-dataset-p9yw8-6kr2e/1";
-        const apiKey = "d5oPu9yzIlN4HgpODhSw";
-        const uploadURL = `https://detect.roboflow.com/${modelEndpoint}?api_key=${apiKey}`;
-
-        const response = await fetch(uploadURL, {
-            method: "POST",
-            headers: {
-                "Content-Type": "application/x-www-form-urlencoded"
-            },
-            body: base64Image
+        // Send frame via background service worker to InstaBox server (bypasses Meet CSP)
+        const result = await chrome.runtime.sendMessage({
+            type: "PREDICT_FRAME",
+            image: dataUrl,
+            confidence: 0.4
         });
 
-        if (response.ok) {
-            const data = await response.json();
-            // Roboflow returns predictions array
+        if (result && result.ok && result.data) {
+            const data = result.data;
+            // Server returns Roboflow-compatible predictions array
             if (data.predictions && data.predictions.length > 0) {
                 // Get best prediction
                 const bestPrediction = data.predictions.reduce((prev, current) =>
@@ -320,6 +312,8 @@ async function captureAndPredict() {
                     handleActions(bestPrediction.class);
                 }
             }
+        } else if (result && result.status === 503) {
+            updateCaption("Server paused — resume InstaBox");
         }
 
     } catch (err) {

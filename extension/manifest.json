@@ -2,7 +2,7 @@
     "manifest_version": 3,
     "name": "Sign Language Live Captions",
     "version": "1.0",
-    "description": "Live captions for Sign Language on Google Meet using local AI.",
+    "description": "Live captions for Sign Language on Google Meet using InstaBox AI.",
     "permissions": [
         "activeTab",
         "scripting"
@@ -10,10 +10,12 @@
     "host_permissions": [
         "https://meet.google.com/*",
         "https://*.webex.com/*",
-        "https://detect.roboflow.com/*",
-        "https://*.roboflow.com/*",
+        "https://*.instabox.tech/*",
         "https://warm-granita-139ca3.netlify.app/*"
     ],
+    "background": {
+        "service_worker": "background.js"
+    },
     "action": {
         "default_popup": "popup.html"
     },
