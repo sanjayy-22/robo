@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ASL Tool</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 12px;
+      font-family: "Google Sans", Roboto, Arial, sans-serif;
+      background: #0b1120;
+      color: #f8fafc;
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .header {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      color: #cbd5e1;
+    }
+    .dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 999px;
+      background: #6366f1;
+    }
+    .search-box {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      background: #111a2e;
+      border: 1px solid #26334d;
+      border-radius: 999px;
+      padding: 4px 4px 4px 12px;
+    }
+    .search-box input {
+      flex: 1;
+      min-width: 0;
+      background: transparent;
+      border: none;
+      outline: none;
+      color: #f8fafc;
+      font-size: 13px;
+    }
+    .clear-btn {
+      background: transparent;
+      border: none;
+      color: #94a3b8;
+      cursor: pointer;
+      font-size: 15px;
+      padding: 2px 6px;
+      display: none;
+    }
+    .search-btn {
+      background: #5b4df7;
+      color: #fff;
+      border: none;
+      border-radius: 999px;
+      padding: 6px 14px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      cursor: pointer;
+    }
+    .search-btn:disabled {
+      opacity: 0.6;
+      cursor: default;
+    }
+    .stage {
+      flex: 1;
+      min-height: 0;
+      border-radius: 12px;
+      border: 1px solid #1e293b;
+      background: #070c17;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      position: relative;
+    }
+    .placeholder {
+      font-size: 11px;
+      font-style: italic;
+      letter-spacing: 0.08em;
+      color: #64748b;
+      text-align: center;
+      padding: 12px;
+    }
+    video {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: none;
+      background: #000;
+    }
+    .nav {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 11px;
+      color: #94a3b8;
+    }
+    .nav button {
+      background: #1e293b;
+      color: #e2e8f0;
+      border: 1px solid #334155;
+      border-radius: 6px;
+      padding: 3px 8px;
+      font-size: 11px;
+      cursor: pointer;
+    }
+    .error-box {
+      display: none;
+      background: rgba(127, 29, 29, 0.35);
+      border: 1px solid rgba(248, 113, 113, 0.45);
+      color: #fca5a5;
+      border-radius: 8px;
+      padding: 8px 10px;
+      font-size: 12px;
+      text-align: center;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="header">
+    <span class="dot"></span>
+    <span>ASL TOOL</span>
+  </div>
+
+  <form class="search-box" id="search-form">
+    <input id="query-input" type="text" placeholder="Enter word (e.g. hello, thank you)" autocomplete="off" />
+    <button type="button" id="clear-btn" class="clear-btn" title="Clear">×</button>
+    <button type="submit" id="search-btn" class="search-btn">SEARCH</button>
+  </form>
+
+  <div class="stage">
+    <div id="placeholder" class="placeholder">ENTER TEXT TO SEE SIGN</div>
+    <video id="sign-video" autoplay loop muted playsinline controls></video>
+  </div>
+
+  <div id="nav" class="nav">
+    <button type="button" id="prev-btn">Prev</button>
+    <span id="counter">1 / 1</span>
+    <button type="button" id="next-btn">Next</button>
+  </div>
+
+  <div id="error-box" class="error-box"></div>
+
+  <script src="widget.js"></script>
+</body>
+
+</html>

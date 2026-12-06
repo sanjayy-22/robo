@@ -109,11 +109,11 @@ widgetContainer.appendChild(dragHandle);
 
 // --- CONTENT IFRAME ---
 const widgetIframe = document.createElement("iframe");
-widgetIframe.src = "https://warm-granita-139ca3.netlify.app/";
+widgetIframe.src = chrome.runtime.getURL("widget.html");
 widgetIframe.style.width = "100%";
 widgetIframe.style.flex = "1"; // Fill remaining height
 widgetIframe.style.border = "none";
-widgetIframe.style.background = "white"; // Ensure clean background
+widgetIframe.style.background = "#0b1120";
 widgetContainer.appendChild(widgetIframe);
 
 document.body.appendChild(widgetContainer);

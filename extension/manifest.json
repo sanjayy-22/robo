@@ -11,11 +11,24 @@
         "https://meet.google.com/*",
         "https://*.webex.com/*",
         "https://*.instabox.tech/*",
-        "https://warm-granita-139ca3.netlify.app/*"
+        "https://www.signasl.org/*",
+        "https://media.signbsl.com/*"
     ],
     "background": {
         "service_worker": "background.js"
     },
+    "web_accessible_resources": [
+        {
+            "resources": [
+                "widget.html",
+                "widget.js"
+            ],
+            "matches": [
+                "https://meet.google.com/*",
+                "https://*.webex.com/*"
+            ]
+        }
+    ],
     "action": {
         "default_popup": "popup.html"
     },
